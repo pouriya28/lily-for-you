@@ -69,18 +69,19 @@ export function createExtras(total, onAllFound) {
       card.querySelector('p').textContent = m.text;
       card.hidden = false;
     },
-        mark(x, y, time) {
-      const wave = (time % 1.6) / 1.6;
+    mark(x, y, time) {
       r.save();
-      r.strokeStyle = '#ffd36b';
-      r.lineWidth = 2;
-      r.globalAlpha = 1 - wave;
-      r.beginPath(); r.arc(x, y, 10 + wave * 22, 0, 7); r.stroke();
-      r.globalAlpha = 1;
-      r.fillStyle = '#ffd36b';
-      r.font = 'bold 18px sans-serif';
       r.textAlign = 'center'; r.textBaseline = 'middle';
-      r.fillText('♥', x, y);
+      r.shadowColor = '#ffd36b'; r.shadowBlur = 12;
+      r.fillStyle = '#fff3c4';
+      for (let k = 0; k < 6; k++) {
+        const life = (time * 0.6 + k / 6) % 1;
+        const angle = k * 2.4 + time * 0.5;
+        const glow = Math.sin(Math.PI * life);
+        r.globalAlpha = glow;
+        r.font = `${8 + glow * 14}px sans-serif`;
+        r.fillText('✦', x + Math.cos(angle) * 30, y + Math.sin(angle) * 22 - life * 24);
+      }
       r.restore();
     },
     draw(now, intro) {

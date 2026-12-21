@@ -63,4 +63,11 @@ renderer.setAnimationLoop(() => {
   renderer.render(scene, camera);
   drawAscii();
   extras.draw(now, INTRO);
+    if (ready()) lilies.forEach((l, i) => {
+    if (extras.found.has(i)) return;
+    const v = l.getWorldPosition(new THREE.Vector3());
+    if (v.dot(camera.position) <= 0) return; // behind the bouquet
+    v.project(camera);
+    extras.mark((v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, now + i * 0.3);
+  });
 });
